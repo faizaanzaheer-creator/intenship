@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InAmigos Foundation | Together We Rise</title>
+<style>
+  :root {
+    --green: #1e7d4f;
+    --green-dark: #145c39;
+    --green-light: #e7f5ee;
+    --gold: #e8a33d;
+    --ink: #20342c;
+    --muted: #5c6b64;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Verdana, sans-serif;
+    color: var(--ink);
+    line-height: 1.6;
+    background: #fbfaf7;
+  }
+
+  a { text-decoration: none; }
+
+  /* NAV */
+  header {
+    background: var(--green-dark);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+  }
+  .logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .logo img {
+    height: 40px;
+    width: auto;
+    border-radius: 4px;
+  }
+  .logo span { color: var(--gold); }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+  }
+  nav a {
+    color: #f0f0f0;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+  nav a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 80px 24px 90px;
+  }
+  .hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    font-size: 1.1rem;
+    color: #eafff2;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 34px;
+  }
+  .badges span {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+  }
+  .btn-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .btn-primary { background: var(--gold); color: #2b1d00; }
+  .btn-primary:hover { background: #d4922f; }
+  .btn-outline { border: 2px solid #fff; color: #fff; }
+  .btn-outline:hover { background: #fff; color: var(--green-dark); }
+
+  /* SECTIONS */
+  section { padding: 70px 24px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: var(--green-dark);
+    margin-bottom: 8px;
+  }
+  .section-sub {
+    text-align: center;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 46px;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .about-visual {
+    background: var(--green-light);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    border: 2px dashed var(--green);
+  }
+  .about-visual .big-emoji { font-size: 4rem; margin-bottom: 10px; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .stat-box {
+    background: #fff;
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .stat-box .num { font-size: 1.4rem; font-weight: 700; color: var(--green-dark); }
+  .stat-box .label { font-size: 0.78rem; color: var(--muted); }
+
+  .about-text p { margin-bottom: 16px; color: #3a4a42; }
+  .about-text ul {
+    list-style: none;
+    margin-top: 10px;
+  }
+  .about-text li {
+    padding-left: 28px;
+    position: relative;
+    margin-bottom: 10px;
+    color: #3a4a42;
+  }
+  .about-text li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  /* PROJECTS */
+  .projects { background: var(--green-light); }
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 26px;
+  }
+  .project-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.07);
+    border-top: 5px solid var(--green);
+    transition: transform 0.2s ease;
+  }
+  .project-card:hover { transform: translateY(-5px); }
+  .project-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 16px;
+  }
+  .project-card h3 { color: var(--green-dark); margin-bottom: 10px; font-size: 1.15rem; }
+  .project-card p { color: var(--muted); font-size: 0.95rem; }
+  .tag {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.75rem;
+    background: var(--green-light);
+    color: var(--green-dark);
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  /* IMPACT */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+  }
+  .impact-card {
+    text-align: center;
+    padding: 30px 18px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #e4e4e4;
+  }
+  .impact-card .emoji { font-size: 2.2rem; margin-bottom: 12px; }
+  .impact-card h4 { color: var(--green-dark); margin-bottom: 8px; }
+  .impact-card p { font-size: 0.9rem; color: var(--muted); }
+
+  /* GALLERY (visual placeholders) */
+  .gallery { background: var(--green-light); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .gallery-item {
+    position: relative;
+    height: 220px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.1);
+  }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+    color: #fff;
+    padding: 28px 14px 12px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .gallery-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 18px;
+  }
+
+  /* CTA */
+  .cta {
+    background: var(--green-dark);
+    color: #fff;
+    text-align: center;
+  }
+  .cta h2 { font-size: 2rem; margin-bottom: 14px; }
+  .cta p { color: #d7f0e3; max-width: 550px; margin: 0 auto 30px; }
+
+  /* FOOTER */
+  footer {
+    background: #102b1d;
+    color: #cfe6da;
+    padding: 40px 24px 24px;
+    text-align: center;
+    font-size: 0.88rem;
+  }
+  footer .foot-tags { margin: 14px 0; color: var(--gold); }
+  footer a { color: #cfe6da; }
+
+  @media (max-width: 780px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 2rem; }
+    nav ul { gap: 14px; flex-wrap: wrap; justify-content: center; }
+    .nav-wrap { flex-direction: column; gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><img src="images/logo_clean.png" alt="InAmigos Foundation logo"> InAmigos<span>Foundation</span></div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#join">Get Involved</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Together, We Rise.</h1>
+  <p>InAmigos Foundation is a registered non-profit working across India to bring food, education, dignity, and hope to underserved communities — one act of kindness at a time.</p>
+  <div class="badges">
+    <span>Section 8 Registered</span>
+    <span>80G &amp; 12A Certified</span>
+    <span>CSR-1 Registered</span>
+    <span>NITI Aayog Listed (NGO Darpan)</span>
+    <span>ISO 9001:2015</span>
+  </div>
+  <div class="btn-row">
+    <a href="#join" class="btn btn-primary">Become an AMIGO 🤝</a>
+    <a href="#projects" class="btn btn-outline">See Our Work</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-inner about-grid">
+    <div class="about-visual">
+      <div class="big-emoji">🌱</div>
+      <h3 style="color:var(--green-dark)">Founded with a Promise</h3>
+      <p style="color:var(--muted); margin-top:8px;">September 23, 2020 · Bilaspur, Chhattisgarh</p>
+      <div class="stat-grid">
+        <div class="stat-box"><div class="num">2020</div><div class="label">Year Founded</div></div>
+        <div class="stat-box"><div class="num">28+</div><div class="label">States Reached</div></div>
+        <div class="stat-box"><div class="num">6</div><div class="label">Core Projects</div></div>
+        <div class="stat-box"><div class="num">1000s</div><div class="label">Lives Touched</div></div>
+      </div>
+    </div>
+    <div class="about-text">
+      <h2 class="section-title" style="text-align:left; margin-bottom:18px;">Who We Are</h2>
+      <p><strong>InAmigos Foundation</strong> is a Section 8 registered non-profit organization founded by <strong>Mr. Govind Shukla</strong>, headquartered in Bilaspur, Chhattisgarh. Backed by 80G &amp; 12A certification, CSR-1 registration, and NITI Aayog (NGO Darpan) listing, we operate with full transparency and accountability.</p>
+      <p>We believe lasting change comes from collective action. Our volunteer network and corporate partners work together to address some of society's deepest gaps — from empty stomachs to empty classrooms.</p>
+      <ul>
+        <li>Food &amp; clothing distribution for underprivileged families</li>
+        <li>Quality education access for children in need</li>
+        <li>Skill-building and financial independence for women</li>
+        <li>Environmental restoration through tree plantation drives</li>
+        <li>Animal welfare and youth employability programs</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="projects">
+  <div class="section-inner">
+    <h2 class="section-title">Our Ongoing Projects</h2>
+    <p class="section-sub">Six focused initiatives, one shared mission — building a more inclusive and compassionate society.</p>
+    <div class="project-grid">
+
+      <div class="project-card">
+        <div class="project-icon">🍲</div>
+        <h3>Project SEVA</h3>
+        <p>Regular food and clothing distribution drives ensure vulnerable families and homeless individuals receive nutritious meals and warmth consistently.</p>
+        <span class="tag">#ProjectSEVA</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">📚</div>
+        <h3>Project Bachpanshala</h3>
+        <p>Creating learning spaces for children who otherwise have no access to quality education due to poverty — because every child deserves a classroom.</p>
+        <span class="tag">#ProjectBachpanshala</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">💪</div>
+        <h3>Project Udaan</h3>
+        <p>Equipping women with vocational skills and financial tools to become independent, confident contributors to their families and communities.</p>
+        <span class="tag">#ProjectUdaan</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🌳</div>
+        <h3>Project Prakriti</h3>
+        <p>Thousands of saplings planted through our tree plantation drives, contributing to cleaner air and a more sustainable environment for tomorrow.</p>
+        <span class="tag">#ProjectPrakriti</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🎓</div>
+        <h3>Project Vikas</h3>
+        <p>Skill development programs that enhance employability among youth, helping bridge the gap between education and meaningful livelihoods.</p>
+        <span class="tag">#ProjectVikas</span>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🐾</div>
+        <h3>Project Jeev</h3>
+        <p>Feeding, protecting, and advocating for animal welfare — extending our circle of compassion beyond just human communities.</p>
+        <span class="tag">#ProjectJeev</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="section-inner">
+    <h2 class="section-title">Social Impact &amp; Purpose</h2>
+    <p class="section-sub">Our programs are designed to address root causes of inequality — not just symptoms.</p>
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="emoji">🤲</div>
+        <h4>Dignity First</h4>
+        <p>Every initiative is built around restoring dignity, not just providing aid.</p>
+      </div>
+      <div class="impact-card">
+        <div class="emoji">🌍</div>
+        <h4>Pan-India Reach</h4>
+        <p>Active presence across Chhattisgarh, Delhi, Maharashtra, UP, and Madhya Pradesh.</p>
+      </div>
+      <div class="impact-card">
+        <div class="emoji">🤝</div>
+        <h4>Community-Led</h4>
+        <p>Volunteers, interns, and corporate partners drive change at the grassroots level.</p>
+      </div>
+      <div class="impact-card">
+        <div class="emoji">🔍</div>
+        <h4>Full Transparency</h4>
+        <p>80G, 12A, CSR-1, and ISO 9001:2015 certifications back every rupee we use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="section-inner">
+    <h2 class="section-title">Moments From the Field</h2>
+    <p class="section-sub">Real moments from our campaigns and drives.</p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="images/bachpanshala_collage.jpg" alt="Children learning outdoors under Project Bachpanshala">
+        <div class="gallery-caption">📖 Outdoor learning sessions — Project Bachpanshala</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/dog_photo.jpg" alt="Rescued stray dog cared for under Project Jeev">
+        <div class="gallery-caption">🐾 Caring for strays — Project Jeev</div>
+      </div>
+      <div class="gallery-item">
+        <img src="images/republic_day.jpg" alt="Children celebrating Republic Day with volunteers">
+        <div class="gallery-caption">🇮🇳 Republic Day celebration with the children we support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" class="cta">
+  <div class="section-inner">
+    <h2>Ready to Make a Difference?</h2>
+    <p>Whether you donate, volunteer, or simply share our work — every action counts toward building a kinder, more equal society.</p>
+    <div class="btn-row">
+      <a href="https://www.instagram.com/inamigos/" target="_blank" class="btn btn-primary">🙋 Volunteer With Us</a>
+      <a href="mailto:inamigosfoundation@gmail.com" class="btn btn-outline">💚 Donate Now</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff; padding:50px 24px; text-align:center;">
+  <div class="section-inner">
+    <h3 style="color:var(--green-dark); margin-bottom:18px;">Connect With Us</h3>
+    <p style="color:var(--muted); max-width:500px; margin:0 auto 20px;">Reach out directly, follow our campaigns, or write to us for partnership and donation details.</p>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+      <span style="border:1px solid var(--green); color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:0.85rem;">📷 Instagram: @inamigos</span>
+      <span style="border:1px solid var(--green); color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:0.85rem;">👍 Facebook: InAmigos InAmigos</span>
+      <span style="border:1px solid var(--green); color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:0.85rem;">💼 LinkedIn: InAmigos Foundation</span>
+      <span style="border:1px solid var(--green); color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:0.85rem;">𝕏 @InamigosF</span>
+      <span style="border:1px solid var(--green); color:var(--green-dark); padding:6px 14px; border-radius:20px; font-size:0.85rem;">✉️ inamigosfoundation@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="images/logo_clean.png" alt="InAmigos Foundation logo" style="height:60px; border-radius:6px; margin-bottom:14px;">
+  <p>InAmigos Foundation · Ward No. 5, Bilaspur, Chhattisgarh, India</p>
+  <p class="foot-tags">#InAmigos · #ProjectSEVA · #ProjectPrakriti · #ProjectBachpanshala · #ProjectUdaan</p>
+  <p>© 2026 InAmigos Foundation. Built with care by a volunteer/intern for awareness purposes.</p>
+</footer>
+
+</body>
+</html>
